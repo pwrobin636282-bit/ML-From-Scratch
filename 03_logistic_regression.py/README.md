@@ -1,11 +1,13 @@
 # Logistic Regression from Scratch
 
 ## Overview
+
 This project implements **Logistic Regression from scratch using Python and NumPy**, without using machine learning libraries such as Scikit-learn.
 
 Logistic Regression is a supervised machine learning algorithm mainly used for classification problems. It predicts the probability of an observation belonging to a particular class.
 
 ## Concepts Covered
+
 - Introduction to Logistic Regression
 - Binary Classification
 - Sigmoid Activation Function
@@ -16,6 +18,7 @@ Logistic Regression is a supervised machine learning algorithm mainly used for c
 - Model Predictions and Accuracy
 
 ## Dataset
+
 A simple student performance dataset is used to predict whether a student passes or fails based on study hours.
 
 | Study Hours | Result |
@@ -28,10 +31,12 @@ A simple student performance dataset is used to predict whether a student passes
 | 6 | Pass (1) |
 
 ## Technologies Used
+
 - Python
 - NumPy
 
 ## Implementation
+
 The model is implemented step by step:
 
 1. Initialize weights and bias.
@@ -42,8 +47,10 @@ The model is implemented step by step:
 6. Update parameters using Gradient Descent.
 7. Repeat the training process.
 8. Generate final class predictions.
+9. Evaluate model accuracy.
 
 ## Project Structure
+
 ```text
 03_Logistic_Regression/
 │
@@ -52,7 +59,9 @@ The model is implemented step by step:
 ```
 
 ## Learning Objective
+
 The objective is to understand how Logistic Regression works internally and develop the ability to implement machine learning algorithms from scratch using NumPy.
 
 ## Key Takeaway
+
 This project builds a practical understanding of binary classification, probability prediction, loss functions, and optimization through Gradient Descent.
