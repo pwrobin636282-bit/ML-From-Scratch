@@ -18,8 +18,8 @@ for j in range(1000):
     b_new = bias - alpha*db
     weight = w_new
     bias = b_new
-    print("The new weight is :",weight)
-    print("The new bias is :",bias)
+print("The new weight is :",weight)
+print("The new bias is :",bias)
 #graph
 x_values = np.linspace(0,7,100)
 plt.plot(x,sigmoid,label ="Sigmoid Curve")
@@ -32,4 +32,3 @@ plt.legend()
 plt.grid()
 plt.show()
 #output
-print("The new weight is :",weight)
