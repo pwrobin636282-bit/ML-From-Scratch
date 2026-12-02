@@ -1,0 +1,96 @@
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+
+# 1. Load Dataset
+df = pd.read_csv("DATASETS/student-mat.csv", sep=";")
+
+# 2. Exploratory Data Analysis
+print("Dataset Shape:", df.shape)
+print(df.head())
+print(df.describe())
+print("Missing Values:\n", df.isnull().sum())
+
+# 3. Feature Selection
+x = np.array(df["G2"])
+y = np.array(df["G3"])
+
+# 4. Correlation
+correlation = np.corrcoef(x, y)[0, 1]
+print("Correlation of G2 and G3:", correlation)
+
+# 5. Train-Test Split
+x_train, x_test, y_train, y_test = train_test_split(
+    x, y, test_size=0.2, random_state=42
+)
+
+print("Training samples:", len(x_train))
+print("Testing samples:", len(x_test))
+
+# 6. Model Initialization
+weight = 0.0
+bias = 0.0
+alpha = 0.001
+iterations = 1000
+
+# 7. Model Training - Batch Gradient Descent
+for i in range(iterations):
+
+    predictions = weight * x_train + bias
+
+    error = predictions - y_train
+
+    dw = 2 * np.mean(error * x_train)
+    db = 2 * np.mean(error)
+
+    weight = weight - alpha * dw
+    bias = bias - alpha * db
+
+    if i % 100 == 0:
+        mse = np.mean(error ** 2)
+        print("Iteration:", i, "MSE:", mse)
+
+print("Final Weight:", weight)
+print("Final Bias:", bias)
+
+# 8. Testing
+y_pred = weight * x_test + bias
+
+print("Predicted Grades:", y_pred)
+print("Actual Grades:", y_test)
+
+# 9. Model Evaluation
+test_mse = np.mean((y_pred - y_test) ** 2)
+test_rmse = np.sqrt(test_mse)
+
+ss_res = np.sum((y_test - y_pred) ** 2)
+ss_tot = np.sum((y_test - np.mean(y_test)) ** 2)
+
+r2 = 1 - (ss_res / ss_tot)
+
+print("Test MSE:", test_mse)
+print("Test RMSE:", test_rmse)
+print("R2 Score:", r2)
+
+# 10. Actual vs Predicted Visualization
+plt.figure(figsize=(8, 5))
+
+plt.scatter(y_test, y_pred, label="Predicted Grades")
+
+plt.plot(
+    [y_test.min(), y_test.max()],
+    [y_test.min(), y_test.max()],
+    linestyle="--",
+    label="Perfect Prediction"
+)
+
+plt.xlabel("Actual Grades (G3)")
+plt.ylabel("Predicted Grades")
+plt.title("Actual vs Predicted Grades")
+
+plt.legend()
+plt.grid(True)
+plt.show()
